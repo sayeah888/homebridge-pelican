@@ -1,0 +1,13 @@
+{
+  "platform": "PelicanWireless",
+  "name": "Pelican Wireless",
+  "sites": [
+    {
+      "site": "your-site",
+      "username": "homebridge@example.com",
+      "password": "replace-with-a-unique-password",
+      "pollInterval": 60,
+      "serialNumbers": ["123-ABCD"]
+    }
+  ]
+}

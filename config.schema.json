@@ -1,0 +1,70 @@
+{
+  "pluginAlias": "PelicanWireless",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Add your Pelican Wireless sites. Use a dedicated account and start with one thermostat serial number.",
+  "schema": {
+    "type": "object",
+    "required": ["name", "sites"],
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Pelican Wireless"
+      },
+      "sites": {
+        "title": "Pelican sites",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["site", "username", "password"],
+          "properties": {
+            "site": {
+              "title": "Site name or HTTPS address",
+              "type": "string",
+              "minLength": 1,
+              "description": "For mysite.officeclimatecontrol.net, enter mysite."
+            },
+            "username": {
+              "title": "Pelican account email",
+              "type": "string",
+              "minLength": 1
+            },
+            "password": {
+              "title": "Pelican password",
+              "type": "string",
+              "format": "password",
+              "minLength": 1
+            },
+            "serialNumbers": {
+              "title": "Thermostat serial numbers to include",
+              "description": "Leave empty to expose every thermostat. Use the exact serial numbers shown in Pelican.",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "title": "Serial number",
+                "type": "string",
+                "pattern": "^[A-Za-z0-9-]+$"
+              }
+            },
+            "pollInterval": {
+              "title": "Seconds between site polls",
+              "type": "integer",
+              "default": 60,
+              "minimum": 30,
+              "maximum": 3600
+            },
+            "co2Threshold": {
+              "title": "Fallback CO₂ threshold (ppm)",
+              "description": "Used for the HomeKit CO₂ indicator only when Pelican provides no positive CO₂ setting.",
+              "type": "integer",
+              "default": 1000,
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
